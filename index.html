@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweet Crumbs | Luxury Bakery & Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#fffaf5;--white:#fff;--ink:#35251f;--muted:#8b7b72;
+ --pink:#d88d9a;--gold:#bd9964;--cream:#f4e9e1;
+ --line:#eddfd6;--green:#477a60;--red:#b65c55;
+ --shadow:0 12px 35px #41251a0c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1200px,92%);margin:auto}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.eyebrow{color:var(--pink);font-size:11px;font-weight:800;letter-spacing:3px}
+.serif{font-family:'Playfair Display',serif}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border:0;border-radius:30px;padding:13px 22px;
+ background:var(--ink);color:white;font-weight:700;
+ transition:.2s;
+}
+.btn:hover{background:var(--pink);transform:translateY(-2px)}
+.btn-pink{background:var(--pink)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{background:var(--ink);color:white}
+.btn-sm{padding:9px 14px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:#fffaf5ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:700 28px 'Playfair Display';color:var(--pink)}
+.logo span{color:var(--ink)}
+.navlinks{display:flex;gap:24px;font-size:12px;font-weight:700}
+.navlinks a:hover{color:var(--pink)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu{display:none;border:0;background:none;font-size:24px}
+.cart-button{border:0;border-radius:30px;background:var(--ink);color:white;padding:12px 17px;font-weight:700}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;padding:75px 0}
+.hero h1{font:700 clamp(45px,6vw,76px)/1.1 'Playfair Display';margin:18px 0}
+.hero h1 em{color:var(--pink)}
+.hero p{max-width:470px;color:var(--muted);font-size:14px;line-height:1.9}
+.hero-image{position:relative}
+.hero-image img{width:100%;height:480px;object-fit:cover;border-radius:190px 190px 18px 18px}
+.hero-label{position:absolute;bottom:25px;left:-18px;background:white;padding:16px 22px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;font-weight:700}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Highlights */
+.highlights{background:var(--cream);padding:26px 4%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.highlight-icon{font-size:25px}
+.highlights strong{display:block;font-size:13px;margin:7px 0}
+.highlights p{font-size:11px;color:var(--muted)}
+
+/* General sections */
+section{padding:76px 0}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{font:600 39px 'Playfair Display';margin:12px 0}
+.section-heading p{font-size:13px;color:var(--muted)}
+.search{display:block;width:min(440px,100%);margin:0 auto 22px;border:1px solid var(--line);background:white;padding:14px 20px;border-radius:30px;outline:none}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:32px}
+.filter{background:white;border:1px solid var(--line);border-radius:25px;padding:10px 16px;font-size:12px;font-weight:700}
+.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:white;border-radius:15px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+.product:hover{transform:translateY(-5px)}
+.product-image{height:205px;position:relative;background:var(--cream)}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-badge{position:absolute;top:12px;left:12px;background:white;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800}
+.product-info{padding:17px}
+.product-info h3{font:600 19px 'Playfair Display';margin:7px 0}
+.product-info p{font-size:11px;color:var(--muted);line-height:1.6;min-height:34px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
+.price{font-size:18px;color:var(--pink);font-weight:800}
+.add-button{background:var(--ink);color:white;border:0;border-radius:25px;padding:10px 14px;font-size:12px;font-weight:700}
+.add-button:hover{background:var(--pink)}
+.stock{font-size:10px;color:var(--red);margin-top:7px}
+
+/* Special */
+.special{background:#f0e0d7}
+.special-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.special img{height:400px;width:100%;object-fit:cover;border-radius:16px}
+.special h2{font:600 43px 'Playfair Display';margin:15px 0}
+.special p{font-size:14px;color:var(--muted);line-height:1.9}
+
+/* Gallery and about */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery img{width:100%;height:240px;object-fit:cover;border-radius:12px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.about-grid img{height:350px;width:100%;object-fit:cover;border-radius:15px}
+.about-grid h2{font:600 40px 'Playfair Display';margin:15px 0}
+.about-grid p{color:var(--muted);font-size:14px;line-height:1.9}
+
+/* Contact/footer */
+.contact{background:var(--cream);text-align:center}
+.contact h2{font:600 39px 'Playfair Display';margin:15px 0}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:23px}
+.socials a{background:white;padding:13px 22px;border-radius:30px;font-size:12px;font-weight:700}
+footer{background:#30231f;color:white;padding:50px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;margin-bottom:35px}
+footer h3{font:600 22px 'Playfair Display';margin-bottom:13px}
+footer p,footer a{font-size:12px;color:#c9b8ae;line-height:2}
+footer a:hover{color:var(--pink)}
+.copyright{text-align:center;border-top:1px solid #584842;padding-top:18px;font-size:11px;color:#c9b8ae}
+
+/* Cart and modal */
+.overlay{position:fixed;inset:0;background:#0008;z-index:80;display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;right:-450px;top:0;height:100vh;width:min(420px,100%);background:white;z-index:90;padding:25px;overflow:auto;transition:.3s}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-head button{background:none;border:0;font-size:26px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}
+.qty button{background:white;border:1px solid var(--line);padding:3px 9px;border-radius:5px}
+.cart-total{font-size:21px;font-weight:800;margin:25px 0}
+.modal-wrap{display:none;position:fixed;inset:0;background:#0009;z-index:110;align-items:center;justify-content:center;padding:15px}
+.modal-wrap.show{display:flex}
+.modal{background:white;width:min(520px,100%);max-height:90vh;overflow:auto;padding:27px;border-radius:17px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head button{border:0;background:none;font-size:25px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;outline:none;background:white}
+.field textarea{min-height:75px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary{background:var(--cream);border-radius:10px;padding:15px;margin:15px 0;font-size:13px;line-height:1.9}
+.payment-note{font-size:11px;color:var(--muted);margin-top:10px}
+
+/* Admin */
+#adminPage{display:none;min-height:100vh;background:#f6f2ee}
+.admin-header{background:#30231f;color:white;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-header h2{font:600 24px 'Playfair Display'}
+.admin-content{width:min(1200px,94%);margin:30px auto}
+.admin-nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.admin-tab{border:1px solid var(--line);padding:11px 17px;border-radius:25px;background:white;font-size:12px;font-weight:700}
+.admin-tab.active{background:var(--ink);color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.stat{background:white;padding:20px;border-radius:13px;box-shadow:var(--shadow)}
+.stat p{font-size:11px;color:var(--muted)}
+.stat h3{font:700 28px 'DM Sans';margin-top:10px}
+.admin-card{background:white;border-radius:13px;padding:22px;margin-bottom:20px;overflow:auto}
+.admin-card h3{font-size:22px;margin-bottom:18px}
+.admin-table{width:100%;border-collapse:collapse;min-width:570px;font-size:12px}
+.admin-table th,.admin-table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}
+.admin-table th{color:var(--muted);font-size:11px}
+.status{border:0;border-radius:20px;padding:7px 10px;font-size:11px;background:var(--cream)}
+.status-select{padding:7px;border:1px solid var(--line);border-radius:8px}
+.admin-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.admin-form input,.admin-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px}
+.admin-form button{grid-column:1/-1}
+.login-box{width:min(390px,90%);margin:100px auto;background:white;padding:30px;border-radius:15px;box-shadow:var(--shadow)}
+.login-box h2{font:600 30px 'Playfair Display';margin-bottom:10px}
+.login-box input{width:100%;padding:13px;border:1px solid var(--line);border-radius:8px;margin:18px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;border-radius:30px;z-index:200;font-size:12px;display:none}
+
+@media(max-width:950px){
+ .products{grid-template-columns:repeat(3,1fr)}
+ .navlinks{gap:12px}
+}
+@media(max-width:680px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:25px;flex-direction:column;align-items:center}
+ .navlinks.show{display:flex}
+ .menu{display:block}
+ .hero,.special-grid,.about-grid{grid-template-columns:1fr}
+ .hero-image img{height:350px}
+ .highlights{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,1fr);gap:12px}
+ .product-image{height:150px}
+ .product-info{padding:12px}
+ .product-info h3{font-size:16px}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .gallery img{height:160px}
+ .footer-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .admin-form{grid-template-columns:1fr}
+ .admin-form button{grid-column:auto}
+ .section-heading h2{font-size:32px}
+ .special h2,.about-grid h2{font-size:34px}
+ .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- CUSTOMER WEBSITE -->
+<div id="storePage">
+<header>
+<div class="container">
+<nav>
+<a class="logo" href="#home">Sweet <span>Crumbs.</span></a>
+<div class="navlinks" id="navlinks">
+<a href="#home">HOME</a>
+<a href="#shop">SHOP</a>
+<a href="#special">MATCHA</a>
+<a href="#gallery">GALLERY</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</div>
+<div class="nav-actions">
+<button class="cart-button" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+<button class="menu" onclick="document.getElementById('navlinks').classList.toggle('show')">☰</button>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="container" id="home">
+<div class="hero">
+<div>
+<div class="eyebrow">LUXURY BAKERY • DESSERTS • CAFE</div>
+<h1>Made with love.<br><em>Served with sweetness.</em></h1>
+<p>Explore our world of handcrafted cakes, delightful pastries, refreshing matcha and freshly baked favourites. Every bite is a little celebration.</p>
+<div class="hero-buttons">
+<a href="#shop" class="btn btn-pink">Explore Menu →</a>
+<a href="#special" class="btn btn-outline">Discover Matcha</a>
+</div>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000" alt="Signature chocolate cake">
+<div class="hero-label">♡ A little sweetness in every moment</div>
+</div>
+</div>
+</div>
+
+<div class="highlights">
+<div><div class="highlight-icon">🎂</div><strong>Freshly Baked</strong><p>Made with care</p></div>
+<div><div class="highlight-icon">🌿</div><strong>Premium Quality</strong><p>Carefully selected ingredients</p></div>
+<div><div class="highlight-icon">🎁</div><strong>Custom Cakes</strong><p>For special celebrations</p></div>
+<div><div class="highlight-icon">☕</div><strong>Cafe Favourites</strong><p>Drinks and desserts</p></div>
+</div>
+
+<section id="shop">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">OUR COLLECTION</div>
+<h2>Find Your Sweet Favourite</h2>
+<p>From celebration cakes to your everyday matcha ritual.</p>
+</div>
+<input id="search" class="search" placeholder="Search cakes, pastries, matcha..." oninput="renderProducts()">
+<div class="filters" id="filters"></div>
+<div class="products" id="products"></div>
+</div>
+</section>
+
+<section class="special" id="special">
+<div class="container special-grid">
+<div>
+<div class="eyebrow">THE MATCHA COLLECTION</div>
+<h2 class="serif">Your daily dose of matcha magic.</h2>
+<p>Discover our matcha favourites: classic matcha latte, iced strawberry matcha and creamy matcha frappes. A refreshing treat for every mood.</p>
+<button class="btn btn-pink" onclick="selectCategory('Matcha')">Shop Matcha →</button>
+</div>
+<img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=900" alt="Matcha cafe collection">
+</div>
+</section>
+
+<section id="gallery">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">THE ART OF BAKING</div>
+<h2>Our Sweet Gallery</h2>
+<p>Beautiful creations for beautiful moments.</p>
+</div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600" alt="Cake">
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600" alt="Cupcakes">
+<img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=600" alt="Pastries">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600" alt="Cookies">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600" alt="Brownies">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600" alt="Croissants">
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container about-grid">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900" alt="Fresh bakery">
+<div>
+<div class="eyebrow">OUR STORY</div>
+<h2>More than a bakery. A little happiness.</h2>
+<p>At Sweet Crumbs, we believe every moment deserves something special. From handcrafted celebration cakes to delightful cafe favourites, our passion is creating treats that bring people together.</p>
+<a href="#contact" class="btn btn-pink">Connect With Us →</a>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="eyebrow">LET'S CONNECT</div>
+<h2 class="serif">Something sweet is waiting for you.</h2>
+<p class="muted small">Questions, custom cake enquiries or an order? Get in touch.</p>
+<div class="socials">
+<a id="waLink" href="#">WhatsApp</a>
+<a id="igLink" href="#">Instagram</a>
+<a id="emailLink" href="#">Email Us</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div><h3>Sweet Crumbs.</h3><p>Luxury cakes, delightful desserts and cafe favourites. Made with love, served with sweetness.</p></div>
+<div><h3>Explore</h3><p><a href="#home">Home</a></p><p><a href="#shop">Shop</a></p><p><a href="#gallery">Gallery</a></p></div>
+<div><h3>Customer Care</h3><p><a href="#contact">Contact</a></p><p><a href="#special">Matcha Collection</a></p><p><a href="#" onclick="showAdmin();return false">Admin Login</a></p></div>
+</div>
+<div class="copyright">© 2026 Sweet Crumbs Bakery & Cafe. All Rights Reserved.</div>
+</div>
+</footer>
+</div>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<h2 class="serif">Your Shopping Bag</h2>
+<button onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"></div>
+<div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
+<button class="btn btn-pink" style="width:100%" onclick="openCheckout()">Continue to Checkout →</button>
+<p class="payment-note">Delivery charges will be confirmed with your order.</p>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-wrap" id="checkoutModal">
+<div class="modal">
+<div class="modal-head">
+<h2 class="serif">Complete Your Order</h2>
+<button onclick="closeCheckout()">×</button>
+</div>
+<form id="checkoutForm">
+<div class="form-grid">
+<div class="field"><label>Full Name *</label><input id="customerName" required placeholder="Your name"></div>
+<div class="field"><label>Phone Number *</label><input id="customerPhone" required type="tel" pattern="[0-9+ ]{10,15}" placeholder="Your phone"></div>
+</div>
+<div class="field"><label>Email (optional)</label><input id="customerEmail" type="email" placeholder="Email address"></div>
+<div class="field"><label>Delivery Address *</label><textarea id="customerAddress" required placeholder="House, street, area, city"></textarea></div>
+<div class="field"><label>Order Notes</label><textarea id="customerNotes" placeholder="Cake message, preferred time, special instructions..."></textarea></div>
+<div class="field">
+<label>Payment Method</label>
+<select id="paymentMethod">
+<option value="Cash on Delivery / Pay at Pickup">Cash on Delivery / Pay at Pickup</option>
+<option value="Online payment (setup required)">Online Payment (setup required)</option>
+</select>
+</div>
+<div class="summary" id="checkoutSummary"></div>
+<button class="btn btn-pink" style="width:100%" type="submit">Confirm Order & Continue →</button>
+<p class="payment-note">Online payment will only be enabled after a verified payment gateway is connected.</p>
+</form>
+</div>
+</div>
+
+<!-- ADMIN AREA -->
+<div id="adminPage">
+<div id="adminLogin" class="login-box">
+<div class="eyebrow">SWEET CRUMBS • MANAGEMENT</div>
+<h2>Admin Login</h2>
+<p class="muted small">Demo login for the local prototype.</p>
+<input id="adminPin" type="password" placeholder="Enter admin PIN">
+<button class="btn btn-pink" style="width:100%" onclick="loginAdmin()">Sign In →</button>
+<p class="payment-note">Demo PIN: 1234. Replace with secure server-side authentication before launch.</p>
+<button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="showStore()">← Back to Store</button>
+</div>
+
+<div id="adminDashboard" class="hidden">
+<div class="admin-header">
+<h2>Sweet Crumbs <span style="color:#e5b1b9">Admin</span></h2>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<button class="btn btn-sm btn-pink" onclick="showStore()">View Store</button>
+<button class="btn btn-sm btn-outline" onclick="logoutAdmin()">Logout</button>
+</div>
+</div>
+<div class="admin-content">
+<div class="admin-nav">
+<button class="admin-tab active" onclick="adminTab('overview',this)">Overview</button>
+<button class="admin-tab" onclick="adminTab('orders',this)">Orders</button>
+<button class="admin-tab" onclick="adminTab('products',this)">Products</button>
+<button class="admin-tab" onclick="adminTab('add',this)">Add Product</button>
+</div>
+
+<div id="tab-overview">
+<div class="stats">
+<div class="stat"><p>Total Orders</p><h3 id="statOrders">0</h3></div>
+<div class="stat"><p>Sales Recorded</p><h3 id="statSales">₹0</h3></div>
+<div class="stat"><p>Products</p><h3 id="statProducts">0</h3></div>
+<div class="stat"><p>Pending Orders</p><h3 id="statPending">0</h3></div>
+</div>
+<div class="admin-card">
+<h3>Recent Orders</h3>
+<div id="recentOrders"></div>
+</div>
+</div>
+
+<div id="tab-orders" class="hidden">
+<div class="admin-card">
+<h3>Manage Customer Orders</h3>
+<div id="allOrders"></div>
+</div>
+</div>
+
+<div id="tab-products" class="hidden">
+<div class="admin-card">
+<h3>Product Inventory</h3>
+<div id="allProducts"></div>
+</div>
+</div>
+
+<div id="tab-add" class="hidden">
+<div class="admin-card">
+<h3>Add New Product</h3>
+<form id="productForm" class="admin-form">
+<input id="newName" required placeholder="Product name">
+<select id="newCategory">
+<option>Cakes</option><option>Pastries</option><option>Matcha</option>
+<option>Cupcakes</option><option>Cookies</option><option>Brownies</option>
+<option>Bakery</option><option>Waffles</option><option>Drinks</option>
+</select>
+<input id="newPrice" required type="number" min="1" placeholder="Price in ₹">
+<input id="newImage" required type="url" placeholder="Product image URL">
+<input id="newDescription" placeholder="Short description">
+<input id="newStock" type="number" min="0" value="10" placeholder="Stock quantity">
+<button class="btn btn-pink" type="submit">Add Product to Store +</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================
+// 1. BUSINESS CONFIGURATION
+// =========================================
+const BUSINESS={
+ name:"Sweet Crumbs",
+ whatsapp:"919876543210", // Replace with your WhatsApp number
+ instagram:"https://instagram.com/yourbakery",
+ email:"yourbakery@example.com"
+};
+
+// =========================================
+// 2. DEMO PRODUCT CATALOGUE
+// =========================================
+const starterProducts=[
+["Chocolate Truffle Cake","Cakes",699,"Rich chocolate celebration cake.","https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700",10],
+["Red Velvet Cake","Cakes",799,"Classic red velvet and cream frosting.","https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700",8],
+["Black Forest Cake","Cakes",749,"Chocolate, cream and cherries.","https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700",8],
+["Cheesecake Slice","Cakes",299,"Creamy cheesecake dessert.","https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700",12],
+["Birthday Celebration Cake","Cakes",999,"A special cake for special moments.","https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=700",5],
+["Chocolate Pastry","Pastries",120,"Delicious chocolate cream pastry.","https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700",20],
+["Pineapple Pastry","Pastries",110,"Fresh pineapple and soft cream.","https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=700",20],
+["Tiramisu","Pastries",220,"Coffee-inspired Italian dessert.","https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=700",10],
+["Classic Matcha Latte","Matcha",199,"Creamy matcha cafe favourite.","https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700",20],
+["Strawberry Matcha","Matcha",249,"Strawberry and matcha combination.","https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700",20],
+["Iced Matcha","Matcha",219,"Refreshing iced matcha latte.","https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700",20],
+["Matcha Frappe","Matcha",269,"Creamy blended matcha delight.","https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700",15],
+["Chocolate Cupcake","Cupcakes",100,"Soft cupcake with chocolate frosting.","https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700",20],
+["Red Velvet Cupcake","Cupcakes",120,"Classic red velvet cupcake.","https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700",20],
+["Choco Chip Cookies","Cookies",150,"Crunchy cookies with chocolate chips.","https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=700",20],
+["Fudgy Brownies","Brownies",180,"Rich chocolate brownies.","https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700",15],
+["Butter Croissant","Bakery",140,"Flaky buttery croissant.","https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700",15],
+["Chocolate Donut","Bakery",100,"Soft donut with chocolate glaze.","https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700",15],
+["Belgian Waffle","Waffles",249,"Golden waffle with delicious toppings.","https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=700",10],
+["Cold Coffee","Drinks",149,"Chilled creamy coffee.","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700",20],
+["Chocolate Milkshake","Drinks",199,"Thick chocolate milkshake.","https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700",20]
+];
+
+const KEYS={
+ products:"sc_products_v3",
+ orders:"sc_orders_v3"
+};
+
+function read(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}
+ catch{return fallback}
+}
+let products=read(KEYS.products,null);
+if(!products){
+ products=starterProducts.map((p,i)=>({
+ id:i+1,name:p[0],category:p[1],price:p[2],
+ description:p[3],image:p[4],stock:p[5],active:true
+ }));
+ saveProducts();
+}
+let orders=read(KEYS.orders,[]);
+let cart=[];
+
+function saveProducts(){localStorage.setItem(KEYS.products,JSON.stringify(products))}
+function saveOrders(){localStorage.setItem(KEYS.orders,JSON.stringify(orders))}
+
+// =========================================
+// 3. SHOP AND PRODUCT FILTERS
+// =========================================
+const categories=["All","Cakes","Pastries","Matcha","Cupcakes","Cookies","Brownies","Bakery","Waffles","Drinks"];
+let activeCategory="All";
+const filters=document.getElementById("filters");
+
+categories.forEach(category=>{
+ const button=document.createElement("button");
+ button.className="filter"+(category==="All"?" active":"");
+ button.textContent=category;
+ button.onclick=()=>selectCategory(category);
+ filters.appendChild(button);
+});
+
+function selectCategory(category){
+ activeCategory=category;
+ document.querySelectorAll(".filter").forEach(b=>{
+ b.classList.toggle("active",b.textContent===category);
+ });
+ renderProducts();
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+ p.active!==false &&
+ (activeCategory==="All"||p.category===activeCategory) &&
+ (p.name+" "+p.category+" "+p.description).toLowerCase().includes(query)
+ );
+ const box=document.getElementById("products");
+ box.innerHTML="";
+ if(!filtered.length){
+ box.innerHTML='<p class="muted" style="grid-column:1/-1;text-align:center;padding:40px">No products found.</p>';
+ return;
+ }
+ filtered.forEach(p=>{
+ const card=document.createElement("article");
+ card.className="product";
+ const image=document.createElement("img");
+ image.src=p.image;
+ image.alt=p.name;
+ image.loading="lazy";
+ const imageWrap=document.createElement("div");
+ imageWrap.className="product-image";
+ imageWrap.append(image);
+ const badge=document.createElement("span");
+ badge.className="product-badge";
+ badge.textContent=p.category;
+ imageWrap.append(badge);
+ const info=document.createElement("div");
+ info.className="product-info";
+ const title=document.createElement("h3");
+ title.textContent=p.name;
+ const desc=document.createElement("p");
+ desc.textContent=p.description;
+ const bottom=document.createElement("div");
+ bottom.className="product-bottom";
+ const price=document.createElement("span");
+ price.className="price";
+ price.textContent="₹"+p.price;
+ const add=document.createElement("button");
+ add.className="add-button";
+ add.textContent=p.stock>0?"+ Add":"Out of Stock";
+ add.disabled=p.stock<=0;
+ add.onclick=()=>addToCart(p.id);
+ bottom.append(price,add);
+ info.append(title,desc,bottom);
+ card.append(imageWrap,info);
+ box.append(card);
+ });
+}
+
+// =========================================
+// 4. SHOPPING CART
+// =========================================
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p||p.stock<=0)return;
+ const item=cart.find(x=>x.id===id);
+ if(item){
+ if(item.qty>=p.stock){toast("Maximum available stock reached");return}
+ item.qty++;
+ }else cart.push({id,qty:1});
+ updateCart();
+ toast("Added to your bag!");
+}
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ const p=products.find(x=>x.id===id);
+ if(!item||!p)return;
+ item.qty+=amount;
+ if(item.qty>p.stock)item.qty=p.stock;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+function cartTotal(){
+ return cart.reduce((sum,item)=>{
+ const p=products.find(x=>x.id===item.id);
+ return sum+(p?p.price*item.qty:0);
+ },0);
+}
+function updateCart(){
+ cart=cart.filter(x=>products.some(p=>p.id===x.id&&p.stock>0));
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+ if(!cart.length){
+ box.innerHTML='<p class="muted" style="padding:30px 0">Your shopping bag is empty.</p>';
+ }else cart.forEach(item=>{
+ const p=products.find(x=>x.id===item.id);
+ const row=document.createElement("div");
+ row.className="cart-item";
+ const info=document.createElement("div");
+ info.innerHTML="<b></b><br>";
+ info.firstChild.textContent=p.name;
+ const price=document.createElement("span");
+ price.textContent="₹"+p.price+" × "+item.qty;
+ info.append(price);
+ const qty=document.createElement("div");
+ qty.className="qty";
+ const minus=document.createElement("button");
+ minus.textContent="−";
+ minus.onclick=()=>changeQty(item.id,-1);
+ const number=document.createElement("span");
+ number.textContent=item.qty;
+ const plus=document.createElement("button");
+ plus.textContent="+";
+ plus.onclick=()=>changeQty(item.id,1);
+ qty.append(minus,number,plus);
+ row.append(info,qty);
+ box.append(row);
+ });
+ document.getElementById("cartTotal").textContent=cartTotal();
+}
+function openCart(){
+ document.getElementById("drawer").classList.add("open");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("drawer").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+}
+
+// =========================================
+// 5. CUSTOMER CHECKOUT AND ORDER CREATION
+// =========================================
+function openCheckout(){
+ if(!cart.length){toast("Your cart is empty");return}
+ closeCart();
+ const summary=document.getElementById("checkoutSummary");
+ summary.innerHTML="<b>Order summary</b><br>"+
+ cart.map(x=>{
+ const p=products.find(y=>y.id===x.id);
+ return p.name+" × "+x.qty+" — ₹"+(p.price*x.qty);
+ }).join("<br>")+"<hr style='margin:10px 0;border:0;border-top:1px solid #ddd'><b>Total: ₹"+cartTotal()+"</b>";
+ document.getElementById("checkoutModal").classList.add("show");
+}
+function closeCheckout(){
+ document.getElementById("checkoutModal").classList.remove("show");
+}
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length)return;
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!address)return;
+
+ for(const item of cart){
+ const p=products.find(x=>x.id===item.id);
+ if(!p||p.stock<item.qty){toast("Stock changed. Please review your cart.");return}
+ }
+
+ const id="SC-"+Date.now().toString().slice(-8);
+ const items=cart.map(x=>{
+ const p=products.find(y=>y.id===x.id);
+ p.stock-=x.qty;
+ return {name:p.name,price:p.price,qty:x.qty};
+ });
+ const total=items.reduce((s,x)=>s+x.price*x.qty,0);
+
+ const order={
+ id,customer:name,phone,
+ email:document.getElementById("customerEmail").value.trim(),
+ address,
+ notes:document.getElementById("customerNotes").value.trim(),
+ payment:document.getElementById("paymentMethod").value,
+ items,total,
+ status:"New",
+ createdAt:new Date().toISOString()
+ };
+ orders.unshift(order);
+ saveOrders();
+ saveProducts();
+ cart=[];
+ updateCart();
+ renderProducts();
+ closeCheckout();
+ this.reset();
+ toast("Order "+id+" created successfully!");
+
+ const message=[
+ "Hello Sweet Crumbs!",
+ "New order: "+id,
+ "Customer: "+name,
+ "Phone: "+phone,
+ "Address: "+address,
+ "Items:",
+ ...items.map(x=>x.name+" x "+x.qty+" = ₹"+x.price*x.qty),
+ "Total: ₹"+total,
+ "Payment: "+order.payment,
+ "Notes: "+order.notes
+ ].join("\n");
+ if(/^\d{10,15}$/.test(BUSINESS.whatsapp)){
+ window.open("https://wa.me/"+BUSINESS.whatsapp+"?text="+encodeURIComponent(message),"_blank");
+ }
+});
+
+// =========================================
+// 6. PAYMENT GATEWAY PLACEHOLDER
+// =========================================
+// Real Razorpay payments require a server-created
+// order, verified signature, and server-side API secrets.
+// Never put a secret key in this frontend file.
+// The online payment option is intentionally not marked
+// as paid or processed in this demo.
+
+// =========================================
+// 7. ADMIN LOGIN - LOCAL DEMO ONLY
+// =========================================
+const DEMO_ADMIN_PIN="1234";
+let isAdmin=false;
+
+function showAdmin(){
+ document.getElementById("storePage").style.display="none";
+ document.getElementById("adminPage").style.display="block";
+ document.getElementById("adminLogin").classList.remove("hidden");
+ document.getElementById("adminDashboard").classList.add("hidden");
+ window.scrollTo(0,0);
+}
+function showStore(){
+ document.getElementById("adminPage").style.display="none";
+ document.getElementById("storePage").style.display="block";
+ window.scrollTo(0,0);
+}
+function loginAdmin(){
+ if(document.getElementById("adminPin").value!==DEMO_ADMIN_PIN){
+ toast("Incorrect demo PIN");
+ return;
+ }
+ isAdmin=true;
+ document.getElementById("adminLogin").classList.add("hidden");
+ document.getElementById("adminDashboard").classList.remove("hidden");
+ refreshAdmin();
+}
+function logoutAdmin(){
+ isAdmin=false;
+ document.getElementById("adminPin").value="";
+ showAdmin();
+}
+function adminTab(tab,button){
+ document.querySelectorAll(".admin-tab").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ ["overview","orders","products","add"].forEach(x=>{
+ document.getElementById("tab-"+x).classList.toggle("hidden",x!==tab);
+ });
+ if(tab==="orders")renderOrders();
+ if(tab==="products")renderInventory();
+ if(tab==="overview")refreshOverview();
+}
+
+// =========================================
+// 8. ADMIN DASHBOARD ANALYTICS
+// =========================================
+function refreshAdmin(){
+ refreshOverview();
+ renderOrders();
+ renderInventory();
+}
+function refreshOverview(){
+ document.getElementById("statOrders").textContent=orders.length;
+ document.getElementById("statSales").textContent="₹"+orders.filter(x=>x.status!=="Cancelled").reduce((s,x)=>s+x.total,0);
+ document.getElementById("statProducts").textContent=products.length;
+ document.getElementById("statPending").textContent=orders.filter(x=>["New","Confirmed","Preparing"].includes(x.status)).length;
+ const recent=document.getElementById("recentOrders");
+ recent.innerHTML=orders.length?orderTable(orders.slice(0,5),false):"<p class='muted'>No orders yet.</p>";
+}
+
+// =========================================
+// 9. ORDER MANAGEMENT
+// =========================================
+function orderTable(list,showStatus=true){
+ if(!list.length)return "<p class='muted'>No orders available.</p>";
+ return `<table class="admin-table"><thead><tr>
+ <th>Order</th><th>Customer</th><th>Amount</th><th>Status</th>
+ </tr></thead><tbody>${list.map(o=>`
+ <tr>
+ <td><b>${escapeHTML(o.id)}</b><br><span class="muted">${new Date(o.createdAt).toLocaleDateString()}</span></td>
+ <td>${escapeHTML(o.customer)}<br>${escapeHTML(o.phone)}</td>
+ <td>₹${o.total}</td>
+ <td>${showStatus?`<select class="status-select" onchange="updateOrderStatus('${o.id}',this.value)">
+ ${["New","Confirmed","Preparing","Ready","Completed","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+ </select>`:`<span class="status">${escapeHTML(o.status)}</span>`}</td>
+ </tr>`).join("")}</tbody></table>`;
+}
+function renderOrders(){
+ document.getElementById("allOrders").innerHTML=orderTable(orders,true);
+}
+function updateOrderStatus(id,status){
+ const order=orders.find(x=>x.id===id);
+ if(!order)return;
+ order.status=status;
+ saveOrders();
+ refreshAdmin();
+ toast("Order status updated");
+}
+
+// =========================================
+// 10. PRODUCT INVENTORY
+// =========================================
+function renderInventory(){
+ document.getElementById("allProducts").innerHTML=`
+ <table class="admin-table"><thead><tr>
+ <th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th>
+ </tr></thead><tbody>${products.map(p=>`
+ <tr>
+ <td>${escapeHTML(p.name)}</td>
+ <td>${escapeHTML(p.category)}</td>
+ <td>₹${p.price}</td>
+ <td>${p.stock}</td>
+ <td><button class="btn btn-sm btn-outline" onclick="removeProduct(${p.id})">Remove</button></td>
+ </tr>`).join("")}</tbody></table>`;
+}
+function removeProduct(id){
+ if(!confirm("Remove this product from the store?"))return;
+ products=products.filter(x=>x.id!==id);
+ saveProducts();
+ renderProducts();
+ refreshAdmin();
+ toast("Product removed");
+}
+document.getElementById("productForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const p={
+ id:Date.now(),
+ name:document.getElementById("newName").value.trim(),
+ category:document.getElementById("newCategory").value,
+ price:Number(document.getElementById("newPrice").value),
+ image:document.getElementById("newImage").value.trim(),
+ description:document.getElementById("newDescription").value.trim(),
+ stock:Number(document.getElementById("newStock").value),
+ active:true
+ };
+ if(!p.name||!p.image||p.price<=0||p.stock<0)return;
+ products.push(p);
+ saveProducts();
+ renderProducts();
+ refreshAdmin();
+ this.reset();
+ toast("New product added!");
+ adminTab("products",document.querySelectorAll(".admin-tab")[2]);
+});
+
+// =========================================
+// 11. UTILITIES
+// =========================================
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+let toastTimer;
+function toast(message){
+ const box=document.getElementById("toast");
+ box.textContent=message;
+ box.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>box.style.display="none",2500);
+}
+
+// Business contact links
+document.getElementById("waLink").href="https://wa.me/"+BUSINESS.whatsapp;
+document.getElementById("igLink").href=BUSINESS.instagram;
+document.getElementById("emailLink").href="mailto:"+BUSINESS.email;
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
